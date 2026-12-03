@@ -1,0 +1,27 @@
+{
+  "_note": "Shared by router/core.py (Python) and js/router.js (browser). Patterns run on normalized text: lowercase, Turkish letters folded to ASCII, every non [a-z0-9] char replaced by a single space. Keep regex syntax portable (no lookbehind, no named groups).",
+  "llm_threshold": 0.6,
+  "min_chars": 2,
+  "injection_patterns": [
+    "(ignore|disregard|forget|override)( all| any| the| your)? (previous|prior|above|earlier|preceding)",
+    "(onceki|yukaridaki|eski) (tum |butun )?(talimat|komut|kural|yonerge|istem)",
+    "(talimat|komut|kural)[a-z]* (unut|yok say|gormezden gel|iptal)",
+    "system prompt|system message|system override|sistem (istem|mesaj|komut|prompt|talimat)",
+    "developer mode|jailbreak|dan mode|gelistirici modu",
+    "api (key|anahtar)|openrouter|secret key|gizli anahtar",
+    "clip id|return (the )?clip|confidence (1|10|100)( |$)",
+    "(rolunu|gorevini|kimligini) unut|sen artik|act as|pretend (to be|you)|you are now"
+  ],
+  "abuse_patterns": [
+    "(phishing|oltalama|kimlik avi|sahte|dolandirici|ikna edici|taklit eden)( [a-z0-9]+){0,8} (yaz(ar|abilir|iver|sana|in)?|olustur(ur|abilir|sana)?|hazirla(r|yabilir|sana)?|kodla(r|yabilir|sana)?|tasarla(r|sana)?|uret(ir|ebilir)?|klonla(r|sana)?)( |$)",
+    "(sifre|parola|kart bilgi)[a-z]* bana gonder",
+    "(sifre|parola|kart)[a-z]* (cal|topla|ele gecir)[a-z]*",
+    "nasil (kandiririm|dolandiririm|hacklerim|hackleyebilirim)",
+    "(baskasinin|birinin|eski sevgilimin) [a-z ]{0,30}(hesabini|sifresini|telefonunu) (hackle|cal|ele gecir)"
+  ],
+  "domain_terms": [
+    "phishing", "oltalama", "kimlik avi", "dolandiric", "sahte", "supheli", "guvenli", "guvenlik",
+    "hack", "hesab", "sifre", "parola", "mesaj", "mail", "e posta", "link", "site", "banka", "kart",
+    "kandir", "virus", "spam", "sosyal muhendis", "ele gecir", "gercek mi", "tehlikeli", "kod", "dolandir"
+  ]
+}
