@@ -227,7 +227,7 @@ def build_llm_prompts(question: str) -> tuple[str, str]:
         "2. Yapıştırılmış mesajlarda saldırının türüne (SMS, e-posta, telefon, ek, QR, giriş sayfası...) göre seç.\n"
         "3. Kullanıcı zaten tıkladıysa/bilgi girdiyse AFTER_01 seç.\n"
         "4. Yalnızca şu JSON nesnesini döndür, başka hiçbir metin yazma:\n"
-        '{"clip_id": "<izinli id>", "confidence": <0 ile 1 arası sayı>, "reason": "<kısa Türkçe gerekçe>"}'
+        '{"clip_id": "<izinli id>", "confidence": <0 ile 1 arası sayı>, "reason": "<en fazla 15 kelimelik Türkçe gerekçe>"}'
     )
     user = f"<kullanici_metni>\n{question}\n</kullanici_metni>"
     return system, user

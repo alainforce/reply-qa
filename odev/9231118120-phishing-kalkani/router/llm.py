@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "qwen/qwen3.7-flash"
+DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning:free"
 
 
 class LLMError(Exception):
@@ -33,7 +33,7 @@ def make_openrouter_client(api_key: str, model: str = DEFAULT_MODEL, http_timeou
         body = {
             "model": model,
             "temperature": 0,
-            "max_tokens": 200,
+            "max_tokens": 300,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
