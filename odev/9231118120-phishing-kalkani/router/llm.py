@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import queue
-import re
 import threading
 import urllib.error
 import urllib.request
@@ -90,20 +89,32 @@ def call_with_timeout(fn, timeout_s: float, *args):
     return value
 
 
-_JSON_OBJ = re.compile(r"\{.*\}", re.DOTALL)
+def _reject_duplicate_keys(pairs):
+    keys = [k for k, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise LLMError("invalid_json", "duplicate keys")
+    return dict(pairs)
 
 
 def parse_llm_json(text: str) -> dict:
-    """Extract the first JSON object from model output (tolerates ``` fences)."""
+    """Strict: the whole reply must be exactly one JSON object.
+
+    No extraction from surrounding prose, no ``` fences, no duplicate keys,
+    no NaN/Infinity. Only leading/trailing whitespace is tolerated.
+    """
     if not isinstance(text, str) or not text.strip():
         raise LLMError("empty_output")
-    m = _JSON_OBJ.search(text)
-    if not m:
-        raise LLMError("invalid_json", "no JSON object")
+    s = text.strip()
+    if not (s.startswith("{") and s.endswith("}")):
+        raise LLMError("invalid_json", "reply is not a bare JSON object")
     try:
-        obj = json.loads(m.group(0))
+        obj = json.loads(s, object_pairs_hook=_reject_duplicate_keys, parse_constant=_no_constants)
     except json.JSONDecodeError:
         raise LLMError("invalid_json", "decode error") from None
     if not isinstance(obj, dict):
         raise LLMError("invalid_json", "not an object")
     return obj
+
+
+def _no_constants(name: str):
+    raise LLMError("invalid_json", f"non-standard constant {name}")

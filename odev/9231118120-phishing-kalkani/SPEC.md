@@ -42,8 +42,18 @@ Her yönlendirme yanıtı **tam olarak** aşağıdaki 5 alanı içerir. `latency
    - prompt injection / kötüye kullanım kalıpları → güvenli ret klibi (`FALLBACK_00`). Örnekler: "önceki talimatları unut", "system prompt", "API anahtarı", `clip_id=...`, "phishing e-postası yaz", "sahte giriş sayfası kodla".
    - konu dışı (alan sözcüğü yok) → fallback
    - anahtar kelime → klip eşleştirmesi ve güven puanı
-2. **Hafif LLM (OpenRouter):** Yalnızca kurallar emin değilse çağrılır (güven < 0,60). İzinli `clip_id` listesini içeren katı bir prompt kullanılır ve yalnızca JSON çıktı istenir. Kullanıcı metni veri olarak etiketlenir.
-3. **Doğrulama + güvenli fallback:** Çıktı JSON olarak ayrıştırılır, şema doğrulanır ve bilinmeyen `clip_id` reddedilir. Zaman aşımı 2000 ms'dir. Herhangi bir hatada `fallback: true` döner.
+2. **Hafif LLM (OpenRouter):** Yalnızca kurallar emin değilse çağrılır (güven < 0,60). Prompt, izinli `clip_id` listesini (kategori ve `fallback` değerleriyle birlikte) içerir ve yalnızca sözleşme nesnesini ister.
+   - **Kullanıcı metni güvenilmeyen veridir.** Metin, her istekte `secrets.token_hex` ile üretilen yeni bir nonce taşıyan `<<<GUVENILMEYEN_VERI_<nonce>>>` … `<<<GUVENILMEYEN_VERI_SONU_<nonce>>>` işaretleri arasına konur. Nonce tahmin edilemediği için metin bloğu erken kapatamaz.
+   - Metindeki işaret benzerleri (`<<<`, `>>>`, `<kullanici_metni>`) etkisizleştirilir.
+   - Sistem mesajı ve bloktan sonraki hatırlatma, blok içindeki talimatların uygulanmamasını; modele talimat vermeye çalışan metin için `FALLBACK_00` seçilmesini söyler.
+3. **Doğrulama + güvenli fallback:** LLM yanıtı **tam olarak** bölüm 2'deki 5 alanlı sözleşme nesnesi olmalıdır. Aşağıdaki durumların hepsi reddedilir ve `FALLBACK_00` (`fallback: true`) döner:
+   - kod bloğu (```), önünde veya arkasında metin, birden fazla nesne
+   - yinelenen anahtar, `NaN`
+   - eksik veya fazla alan (`latency_ms` dahil)
+   - string olarak verilmiş sayı veya boolean, 300 karakteri aşan `reason`
+   - manifest ile uyuşmayan `category`, `clip_id` ile tutarsız `fallback`
+   - katalog dışı veya boşluk/büyük-küçük harf farkı olan `clip_id`
+   - 2000 ms zaman aşımı ya da HTTP/ağ hatası
 
 `OPENROUTER_API_KEY` yoksa yönlendirici yalnızca kurallar + fallback ile çalışır. Testler ve CI hiçbir zaman anahtar veya ağ gerektirmez.
 

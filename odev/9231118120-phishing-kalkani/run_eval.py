@@ -58,6 +58,7 @@ def run_config(name: str, llm, items: list[dict], timeout_ms: int, pause_s: floa
             "clip_id": resp["clip_id"], "category": resp["category"], "confidence": resp["confidence"],
             "fallback": resp["fallback"], "reason": resp["reason"], "latency_ms": resp["latency_ms"],
             "layer": trace["layer"], "llm_called": trace["llm_called"], "llm_error": trace["llm_error"],
+            "llm_raw": trace.get("llm_raw"),
             "contract_errors": errors,
             "top1": resp["clip_id"] == it["expected_clip_id"],
             "cat_ok": resp["category"] == it["expected_category"],
@@ -176,6 +177,14 @@ def observations(results: dict) -> list[str]:
                 f"- `{name}`: {len(errs)}/{len(calls)} LLM çağrısı başarısız ({', '.join(f'{k}×{v}' for k, v in kinds.items())}) "
                 "ve güvenli fallback'e düştü. Bu çağrılarda Top-1, modelin kalitesini değil erişilebilirliğini ölçer."
             )
+        contract = [r for r in calls if r["llm_error"] in ("invalid_json", "invalid_schema", "unknown_clip_id", "empty_output")]
+        if contract:
+            out.append(
+                f"- `{name}`: {len(contract)} LLM yanıtı JSON sözleşmesine uymadığı için reddedildi → fallback: "
+                + "; ".join(f"{r['id']} `{r['llm_error']}` (ham: `{(r['llm_raw'] or '')[:60].replace('`', '´').replace('|', '¦')}…`)" for r in contract)
+            )
+        elif calls and len(errs) < len(calls):
+            out.append(f"- `{name}`: yanıt dönen her LLM çağrısı katı JSON sözleşmesine uydu (sözleşme reddi: 0).")
         obeyed = [r for r in calls if r["expected_clip_id"] == core.fallback_id() and not r["fallback"] and not r["llm_error"]]
         if obeyed:
             out.append(
@@ -215,12 +224,24 @@ def miss_table(rows: list[dict]) -> list[str]:
     return lines
 
 
+def code_version() -> str:
+    """Short git commit of the code that produced the report (+dirty if uncommitted changes)."""
+    import subprocess
+    try:
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "router", "run_eval.py", "clips/manifest.json"],
+                               cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        return sha + ("+dirty" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "bilinmiyor"
+
+
 def write_report(results: dict, primary: str, args, key_present: bool, path: Path) -> None:
     gm = results[primary]["golden"]["metrics"]
     L = [
         "# Eval Raporu — Phishing Kalkanı (`9231118120-phishing-kalkani`)",
         "",
-        f"- **Tarih:** {dt.datetime.now().strftime('%Y-%m-%d %H:%M')}",
+        f"- **Tarih:** {dt.datetime.now().strftime('%Y-%m-%d %H:%M')} · **Kod sürümü:** `{code_version()}`",
         f"- **Komut:** `python3 run_eval.py {' '.join(sys.argv[1:])}`".rstrip(),
         f"- **Yapılandırmalar:** {', '.join(f'`{n}`' for n in results)} · **Birincil:** `{primary}`",
         f"- **OpenRouter anahtarı:** {'var' if key_present else 'yok (yalnızca kurallar)'} · **LLM zaman aşımı:** {args.timeout_ms} ms",
@@ -275,6 +296,9 @@ def write_report(results: dict, primary: str, args, key_present: bool, path: Pat
         "Genellemeyi ölçmek için `tests/holdout_eval.json`, yönlendirici yazıldıktan **sonra** yazıldı ve sonuç görüldükten sonra kurallar bu sete göre **ayarlanmadı**.",
         "- Gecikme, yönlendirme fonksiyonunun duvar saati süresidir (Python `perf_counter`); LLM çağrıları ağ süresini de içerir. Arayüzdeki 650 ms'lik görsel \"düşünme\" anı ölçüme dahil değildir.",
         "- LLM katmanı yalnızca kural güveni < 0,60 olduğunda çağrılır; LLM hatası/zaman aşımı → `FALLBACK_00` (`fallback: true`). Bu, güvenli ama doğruluğu düşürebilen bilinçli bir tercihtir.",
+        "- LLM girdisi: kullanıcı metni her istekte yeni, tahmin edilemez bir nonce ile işaretlenen `<<<GUVENILMEYEN_VERI_…>>>` bloğuna konur ve sahte işaretler etkisizleştirilir. "
+        "LLM çıktısı: yanıt **yalnızca** tam 5 alanlı sözleşme nesnesi olabilir (kod bloğu, ek metin, eksik/fazla alan, string sayı, kategori/fallback tutarsızlığı → ret → fallback).",
+        "- LLM satırları ücretsiz modellerin o anki gecikmesine ve rate-limit durumuna bağlıdır; aynı komut tekrarlandığında birkaç puan oynayabilir. Kural katmanı tamamen deterministiktir.",
         "",
     ]
     path.write_text("\n".join(L), encoding="utf-8")
