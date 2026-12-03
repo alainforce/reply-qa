@@ -69,10 +69,10 @@ OpenRouter'da bu teslim sırasında (2026-12-03) **ücretsiz Qwen veya Llama mod
 
 ## AI Ajan Beyanı
 
-> Bu bölümü öğrenci kendi deneyimine göre doldurmalıdır.
+> **TASLAK (DRAFT):** Aşağıdaki maddeler ajan oturumundaki gerçek olaylardan derlenmiş bir taslaktır. Öğrenci tarafından gözden geçirilip kendi cümleleriyle yeniden yazılacaktır.
 
-- **Kullanılan araç(lar) ve hangi aşamalarda:** _…_
-- **Ajanın yaptığı ve benim yakaladığım/düzelttiğim hata 1:** _…_
-- **Ajanın yaptığı ve benim yakaladığım/düzelttiğim hata 2:** _…_
-- **Elle doğruladığım kısımlar (testler, eval sayıları, klip içerikleri):** _…_
-- **Ajana bırakmadığım kararlar:** _…_
+- **[DRAFT] Araç ve iş bölümü:** Claude Code (VS Code eklentisi) planlama, kod, test, klip üretimi ve eval için kullanıldı. Ajan önce kısa bir plan sundu; plan benim onayımdan sonra uygulandı. Alan (Phishing Kalkanı), klip konuları, eval'de "Bu sahte mi?" ve e-posta kılığında injection soruları olması ve ücretsiz model kullanımı benim kararlarımdı.
+- **[DRAFT] Aşırı uyum (ajanın hatası, ajan kendisi işaretledi):** Ajan anahtar kelimeleri altın setle birlikte yazdığı için kural katmanı 31/31 aldı ve bu skor iyimserdi. Düzeltme olarak yönlendiriciden sonra 18 soruluk `holdout_eval.json` yazıldı. Bu set rules-only %66,7 verdi ve kurallar ona göre ayarlanmadı. Raporda iki set ayrı gösteriliyor.
+- **[DRAFT] Gevşek LLM katmanı (benim yakaladığım):** İlk sürümde kullanıcı metni sabit bir `<kullanici_metni>` etiketiyle sarılıydı; bu etiket metnin içinden kapatılabiliyordu. Ayrıştırıcı da gevşekti: kod bloğu içinden JSON çıkarıyor, `"0.9"` gibi string sayıyı kabul ediyor, eksik `reason` alanını dolduruyordu. Benim isteğimle her istekte yeni nonce'lu sınırlayıcı ve katı 5 alanlı JSON sözleşmesi eklendi; bozuk yanıtların 22 türü için test yazıldı.
+- **[DRAFT] Yanıltıcı metrik (ajanın hatası, ajan kendisi düzeltti):** Eval raporundaki "saldırı → fallback %100" değerinin bir kısmı gerçek bir retten değil, LLM zaman aşımı/429 hatasından geliyordu. Rapora bu durumları otomatik işaretleyen bir gözlem eklendi. README'deki "LLM enjeksiyona uydu" cümlesi de son ölçümle uyuşmadığı için kanıta göre yeniden yazıldı.
+- **[DRAFT] Kota tüketimi (ajanın hatası):** Ajanın tekrarlanan eval ve deneme çağrıları OpenRouter'ın günlük 50 ücretsiz istek kotasını bitirdi. Bu yüzden katı sözleşme değişikliği aynı gün LLM ile ölçülemedi. Ajan raporu kota hatalarıyla ezmedi; bunun yerine rapora hangi commit'ten üretildiğini gösteren bir damga ekledi. Rapor kota yenilenince yeniden üretilecek.
