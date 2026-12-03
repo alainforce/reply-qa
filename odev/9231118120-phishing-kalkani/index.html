@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Kalkanı · kısa klip koçu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="-50 -56 100 124" width="30" height="36" aria-hidden="true"><path d="M0,-52 L44,-36 L44,4 C44,34 24,54 0,64 C-24,54 -44,34 -44,4 L-44,-36 Z" fill="none" stroke="currentColor" stroke-width="8"/><path d="M-16,4 L-4,16 L20,-12" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
+      <div>
+        <h1>Phishing Kalkanı</h1>
+        <p class="sub">Şüpheli mesajı yapıştır ya da soru sor; kalkan uzun metin yerine kısa bir klip oynatsın.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="left">
+      <div class="stage" id="stage" aria-label="Klip oynatıcı">
+        <img id="layer-loop" class="layer visible" alt="Bekleme döngüsü: Kalkan tarıyor">
+        <img id="layer-answer" class="layer" alt="">
+        <div class="stage-badge" id="stage-badge">● BEKLEME DÖNGÜSÜ</div>
+      </div>
+      <div class="controls">
+        <span id="status" class="status" role="status" aria-live="polite">Hazırlanıyor…</span>
+        <label class="toggle"><input type="checkbox" id="tts" checked> Sesli oku</label>
+        <button type="button" id="stop" class="ghost" disabled>■ Döngüye dön</button>
+      </div>
+
+      <form id="ask-form" class="ask" autocomplete="off">
+        <label for="question" class="visually-hidden">Soru ya da şüpheli mesaj</label>
+        <textarea id="question" rows="3" maxlength="2000" placeholder="Örn: Bu sahte mi? &quot;Kargonuz teslim edilemedi, adresinizi güncelleyin: ...&quot;"></textarea>
+        <button type="submit" id="ask-btn">Sor</button>
+      </form>
+      <div class="examples" id="examples" aria-label="Örnek sorular"></div>
+    </section>
+
+    <aside class="panel" aria-label="Yönlendirme sonucu">
+      <h2 id="p-title">Henüz soru yok</h2>
+      <dl class="facts">
+        <div><dt lang="en">clip_id</dt><dd id="p-clip">—</dd></div>
+        <div><dt>Kategori</dt><dd id="p-category">—</dd></div>
+        <div><dt>Güven</dt><dd><span id="p-confidence">—</span><span class="meter"><span id="p-meter"></span></span></dd></div>
+        <div><dt>Gecikme</dt><dd id="p-latency">—</dd></div>
+        <div><dt>Fallback</dt><dd id="p-fallback">—</dd></div>
+        <div><dt>Katman</dt><dd id="p-layer">—</dd></div>
+      </dl>
+      <h3>Neden seçildi?</h3>
+      <p id="p-reason" class="reason">—</p>
+      <h3>Transkript</h3>
+      <p id="p-transcript" class="transcript">—</p>
+      <details>
+        <summary>JSON yanıtı</summary>
+        <pre id="p-json">{}</pre>
+      </details>
+      <p class="note">Tarayıcı sürümü yalnızca deterministik kural katmanını çalıştırır (API anahtarı tarayıcıya konmaz). LLM katmanı için: <code>python3 -m router "soru"</code>.</p>
+    </aside>
+  </main>
+
+  <section class="archive">
+    <h2>Klip arşivi</h2>
+    <div id="archive" class="grid"></div>
+  </section>
+
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
