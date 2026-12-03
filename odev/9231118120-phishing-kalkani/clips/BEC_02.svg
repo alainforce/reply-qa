@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sahte fatura ve IBAN değişikliği">
+<title>Sahte fatura ve IBAN değişikliği</title>
+<style>
+  text { font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #f5f7fa; }
+  .t { font-size: 52px; font-weight: 700; opacity: 0; animation: up .7s ease-out .2s forwards; }
+  .bt { font-size: 34px; }
+  .b { opacity: 0; animation: up .6s ease-out forwards; }
+  .meta { font-size: 22px; fill: #b0bec5; letter-spacing: 2px; }
+  .badge { font-size: 20px; font-weight: 700; fill: #10151c; }
+  .bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: grow 20.6s linear forwards; }
+  .sh { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes grow { to { transform: scaleX(1); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10151c"/><stop offset="1" stop-color="#1c2633"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<rect x="0" y="0" width="12" height="720" fill="#c03221"/>
+<g transform="translate(1150,120)"><path class="sh" d="M0,-52 L44,-36 L44,4 C44,34 24,54 0,64 C-24,54 -44,34 -44,4 L-44,-36 Z" fill="none" stroke="#c03221" stroke-width="7"/><path d="M-18,4 L-4,18 L22,-14" fill="none" stroke="#c03221" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="96" y="86" class="meta">PHISHING KALKANI · KISA KLİP</text>
+<rect x="96" y="108" rx="14" width="144" height="34" fill="#c03221"/>
+<text x="110" y="132" class="badge">ceo-fatura</text>
+<text x="96" y="218" class="t">Sahte fatura ve IBAN değişikliği</text>
+<g class="b" style="animation-delay:1.2s"><circle cx="118" cy="289" r="9" fill="#c03221"/><text x="146" y="300" class="bt">'Hesabımız değişti, yeni IBAN'a ödeyin'</text></g><g class="b" style="animation-delay:4.72s"><circle cx="118" cy="361" r="9" fill="#c03221"/><text x="146" y="372" class="bt">Gerçek yazışmanın içine sızabilirler</text></g><g class="b" style="animation-delay:8.24s"><circle cx="118" cy="433" r="9" fill="#c03221"/><text x="146" y="444" class="bt">IBAN değişikliğini telefonla doğrula</text></g><g class="b" style="animation-delay:11.76s"><circle cx="118" cy="505" r="9" fill="#c03221"/><text x="146" y="516" class="bt">E-postadaki değil, kayıtlı numarayı ara</text></g><g class="b" style="animation-delay:15.28s"><circle cx="118" cy="577" r="9" fill="#c03221"/><text x="146" y="588" class="bt">Tutar ve unvanı eski faturayla karşılaştır</text></g>
+<rect x="96" y="668" width="1088" height="8" rx="4" fill="#2b3646"/>
+<rect class="bar" x="96" y="668" width="1088" height="8" rx="4" fill="#c03221"/>
+<text x="1184" y="650" class="meta" text-anchor="end">BEC_02 · 21 sn</text>
+</svg>

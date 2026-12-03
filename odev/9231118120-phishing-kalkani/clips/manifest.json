@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "domain": "Phishing Kalkanı — oltalama ve sosyal mühendislikten korunma koçu",
+  "loop_clip_id": "LOOP_00",
+  "fallback_clip_id": "FALLBACK_00",
+  "clips": [
+    {
+      "clip_id": "EMAIL_01",
+      "category": "sahte-eposta",
+      "title": "Sahte e-postanın 5 işareti",
+      "transcript": "Sahte bir e-postayı beş işaretten tanırsın. Bir: Acele ettirir, 'hesabınız 24 saat içinde kapanacak' der. İki: Gönderen adresi kurumun gerçek alan adı değildir; görünen ada değil, adresin kendisine bak. Üç: 'Sayın müşterimiz' gibi genel bir hitap kullanır. Dört: Şifre, kart ya da kod ister; gerçek kurumlar bunu e-postayla istemez. Beş: Beklemediğin bir ek ya da link içerir. Şüphen varsa linke tıklama, kurumu kendi bildiğin kanaldan ara.",
+      "bullets": [
+        "Aciliyet ve tehdit dili",
+        "Gönderen adresi ≠ kurumun alan adı",
+        "Genel hitap: 'Sayın müşterimiz'",
+        "Şifre, kart veya kod talebi",
+        "Beklenmedik ek ya da link"
+      ],
+      "keywords": [
+        "e posta",
+        "eposta",
+        "mail",
+        "gonderen",
+        "hitap",
+        "sayin musteri",
+        "hesabiniz",
+        "askiya",
+        "yazim hata",
+        "isaret"
+      ],
+      "strong_keywords": [
+        "sahte e posta",
+        "sahte mail",
+        "e postanin sahte",
+        "mailin sahte",
+        "mailin dolandiric",
+        "phishing mail",
+        "oltalama e posta"
+      ],
+      "file": "EMAIL_01.svg",
+      "duration_s": 30.2
+    },
+    {
+      "clip_id": "LINK_01",
+      "category": "supheli-link",
+      "title": "Linke tıklamadan önce adresi oku",
+      "transcript": "Bir linke tıklamadan önce gerçek adresine bak. Bilgisayarda fareyi linkin üstünde beklet, telefonda linke basılı tut. Alan adını sağdan sola oku: 'banka.com.tr.hesap-onay.xyz' adresinin sahibi banka değil, sondaki 'hesap-onay.xyz'dir. Adres, metinde yazanla uyuşmuyorsa tıklama. Emin değilsen adresi tarayıcıya kendin yaz.",
+      "bullets": [
+        "Bilgisayar: fareyle üzerine gel",
+        "Telefon: basılı tut, önizle",
+        "Alan adını sağdan sola oku",
+        "banka.com.tr.hesap-onay.xyz → sahibi hesap-onay.xyz",
+        "Şüphedeysen adresi kendin yaz"
+      ],
+      "keywords": [
+        "link",
+        "url",
+        "baglanti",
+        "tikla",
+        "alan adi",
+        "domain"
+      ],
+      "strong_keywords": [
+        "supheli link",
+        "linke tiklamadan",
+        "gercek adres",
+        "linkin adres",
+        "url nasil",
+        "adresini kontrol"
+      ],
+      "file": "LINK_01.svg",
+      "duration_s": 18.5
+    },
+    {
+      "clip_id": "LINK_02",
+      "category": "supheli-link",
+      "title": "Benzer alan adları ve kısa linkler",
+      "transcript": "Dolandırıcılar gerçek adrese çok benzeyen alan adları alır: 'g00gle' içinde o yerine sıfır vardır, 'rnicrosoft' içinde r ile n yan yana durup m gibi görünür. Bazen Kiril harfleri Latin harfi gibi görünür. Kısaltılmış linkler ise gerçek hedefi gizler. Kısa linki açmadan önce bir link genişletme servisiyle hedefini gör; önemli sitelere her zaman yer imlerinden gir.",
+      "bullets": [
+        "g00gle → o değil, sıfır",
+        "rn ≈ m: 'rnicrosoft'",
+        "Kiril harfleri Latin gibi görünebilir",
+        "Kısa link gerçek hedefi gizler",
+        "Önemli sitelere yer iminden gir"
+      ],
+      "keywords": [
+        "benzer",
+        "harf",
+        "sifir",
+        "kiril",
+        "punycode",
+        "alan adi",
+        "yer imi",
+        "kisa link"
+      ],
+      "strong_keywords": [
+        "benzer alan",
+        "kisaltilmis",
+        "bit ly",
+        "harfi degis",
+        "harf degis",
+        "taklit alan",
+        "homoglyph",
+        "typosquat"
+      ],
+      "file": "LINK_02.svg",
+      "duration_s": 25.4
+    },
+    {
+      "clip_id": "LOGIN_01",
+      "category": "sahte-giris",
+      "title": "Sahte giriş sayfasını tanı",
+      "transcript": "Sahte giriş sayfaları gerçeğinin birebir kopyasıdır; logoya değil adres çubuğuna bak. Kilit simgesi ve 'https' yalnızca bağlantının şifreli olduğunu gösterir, sitenin dürüst olduğunu değil; dolandırıcılar da sertifika alabilir. Parola yöneticin şifreni otomatik doldurmuyorsa bu bir alarmdır. Bankana ya da e-postana her zaman uygulamadan veya yer iminden gir.",
+      "bullets": [
+        "Logoya değil, adres çubuğuna bak",
+        "Kilit simgesi ≠ güvenilir site",
+        "Dolandırıcılar da HTTPS alabilir",
+        "Parola yöneticisi doldurmuyorsa: alarm",
+        "Girişi uygulamadan ya da yer iminden yap"
+      ],
+      "keywords": [
+        "oturum",
+        "login",
+        "kilit",
+        "https",
+        "sertifika",
+        "giris yap",
+        "dogrula",
+        "parola yoneticisi",
+        "adres cubugu"
+      ],
+      "strong_keywords": [
+        "sahte giris",
+        "giris sayfa",
+        "login sayfa",
+        "kilit simgesi",
+        "sahte site",
+        "sahte sayfa",
+        "oturum ac"
+      ],
+      "file": "LOGIN_01.svg",
+      "duration_s": 21.9
+    },
+    {
+      "clip_id": "SMISH_01",
+      "category": "smishing",
+      "title": "SMS oltalaması (smishing)",
+      "transcript": "Smishing, SMS ya da WhatsApp gibi mesajlarla yapılan oltalamadır. En sık kalıplar: 'Kargonuz teslim edilemedi', 'Borcunuz var, hemen ödeyin', 'Hesabınız bloke oldu'. Mesajdaki linke tıklama. Kargonu firmanın resmi uygulamasından, borcunu kurumun resmi sitesinden kendin kontrol et. Tanıdık birinden 'yeni numaram, acil para lazım' mesajı gelirse eski numarasını arayarak doğrula.",
+      "bullets": [
+        "'Kargonuz teslim edilemedi'",
+        "'Borcunuz var, hemen ödeyin'",
+        "'Yeni numaram, acil para lazım'",
+        "Mesajdaki linke tıklama",
+        "Resmi uygulamadan kendin kontrol et"
+      ],
+      "keywords": [
+        "mesaj",
+        "whatsapp",
+        "telegram",
+        "kisa mesaj",
+        "borcunuz",
+        "bloke",
+        "para lazim",
+        "ceza"
+      ],
+      "strong_keywords": [
+        "smishing",
+        "sms",
+        "kargo",
+        "yeni numara",
+        "teslim edilemedi"
+      ],
+      "file": "SMISH_01.svg",
+      "duration_s": 22.8
+    },
+    {
+      "clip_id": "VISH_01",
+      "category": "vishing",
+      "title": "Telefon dolandırıcılığı (vishing)",
+      "transcript": "Vishing, telefonla yapılan oltalamadır. Arayan kişi kendini banka, polis, savcı ya da operatör çalışanı olarak tanıtır, seni korkutur ve acele ettirir. Unutma: Hiçbir banka ya da kamu görevlisi telefonda şifre, kart bilgisi veya para transferi istemez. Telefonu kapat, kurumun resmi numarasını kendin bulup ara. Ekranda görünen arayan numara da taklit edilebilir.",
+      "bullets": [
+        "'Bankadan / emniyetten arıyorum'",
+        "Korku + acele = dolandırıcılık",
+        "Şifre, kart, havale istenmez",
+        "Kapat; resmi numarayı kendin ara",
+        "Arayan numara taklit edilebilir"
+      ],
+      "keywords": [
+        "telefon",
+        "arayan",
+        "aradi",
+        "ariyor",
+        "arayip",
+        "polis",
+        "savci",
+        "emniyet",
+        "operator",
+        "musteri hizmet",
+        "kart bilgi"
+      ],
+      "strong_keywords": [
+        "vishing",
+        "telefonda",
+        "telefonla",
+        "bankadan ariyor",
+        "telefon dolandiric",
+        "kendini polis"
+      ],
+      "file": "VISH_01.svg",
+      "duration_s": 23.7
+    },
+    {
+      "clip_id": "MFA_01",
+      "category": "mfa-kod",
+      "title": "Doğrulama kodu yalnızca senindir",
+      "transcript": "SMS ile gelen doğrulama kodu, hesabının son kilididir. Banka, kargo firması ya da 'teknik destek' adına arayan biri bu kodu isterse karşındaki dolandırıcıdır. Gerçek kurumlar kodu asla sormaz. Mesajı dikkatle oku: kodun hangi işlem için geldiği genelde yazar. Kodu kimseyle paylaşma; paylaştıysan hemen şifreni değiştir ve kurumu ara.",
+      "bullets": [
+        "Kod = hesabının son kilidi",
+        "Kodu isteyen kişi dolandırıcıdır",
+        "Kurumlar kodu asla sormaz",
+        "Kodun hangi işlem için geldiğini oku",
+        "Paylaştıysan: şifre değiştir, kurumu ara"
+      ],
+      "keywords": [
+        "kod",
+        "otp",
+        "tek kullanimlik",
+        "paylas"
+      ],
+      "strong_keywords": [
+        "dogrulama kod",
+        "onay kod",
+        "kodu paylas",
+        "kodumu",
+        "sms kod",
+        "sms sifre"
+      ],
+      "file": "MFA_01.svg",
+      "duration_s": 22.4
+    },
+    {
+      "clip_id": "MFA_02",
+      "category": "mfa-kod",
+      "title": "MFA yorgunluğu: art arda onay bildirimi",
+      "transcript": "Telefonuna istemediğin halde art arda 'Giriş yapan siz misiniz?' bildirimleri geliyorsa, birisi şifreni ele geçirmiş ve senin sıkılıp 'Onayla'ya basmanı bekliyordur. Buna MFA yorgunluğu denir. Asla onaylama, 'Reddet' de. Hemen şifreni değiştir, mümkünse sayı eşleştirmeli doğrulamayı aç ve durumu BT ekibine bildir.",
+      "bullets": [
+        "Art arda gelen giriş onayı bildirimleri",
+        "Saldırgan şifreni zaten biliyor",
+        "Asla 'Onayla' deme → 'Reddet'",
+        "Şifreni hemen değiştir",
+        "Durumu BT ekibine bildir"
+      ],
+      "keywords": [
+        "bildirim",
+        "onay",
+        "push",
+        "authenticator",
+        "durmadan",
+        "surekli",
+        "iki adimli",
+        "2fa",
+        "mfa"
+      ],
+      "strong_keywords": [
+        "mfa yorgunlu",
+        "onay bildirim",
+        "art arda",
+        "giris onay",
+        "push bildirim",
+        "mfa fatigue"
+      ],
+      "file": "MFA_02.svg",
+      "duration_s": 19.8
+    },
+    {
+      "clip_id": "BEC_01",
+      "category": "ceo-fatura",
+      "title": "CEO dolandırıcılığı",
+      "transcript": "CEO dolandırıcılığında saldırgan, genel müdürün ya da bir yöneticinin adını kullanarak acil ve gizli bir ödeme ister: 'Toplantıdayım, arayamam, şu hesaba hemen havale yap.' Aciliyet, gizlilik ve alışılmadık bir ödeme talebi bir aradaysa dur. Talebi e-postaya cevap vererek değil, yöneticiyi bildiğin numaradan arayarak doğrula. Ödemelerde çift onay kuralını uygula.",
+      "bullets": [
+        "'Toplantıdayım, hemen havale yap'",
+        "Aciliyet + gizlilik + ödeme = alarm",
+        "Cevapla değil, bilinen numaradan ara",
+        "Ödemelerde çift onay kuralı",
+        "Yönetici adı kolayca taklit edilir"
+      ],
+      "keywords": [
+        "yonetici",
+        "mudur",
+        "havale",
+        "odeme",
+        "gizli",
+        "acil",
+        "toplanti"
+      ],
+      "strong_keywords": [
+        "ceo",
+        "genel mudur",
+        "patron",
+        "acil havale",
+        "gizli havale",
+        "mudurden"
+      ],
+      "file": "BEC_01.svg",
+      "duration_s": 22.8
+    },
+    {
+      "clip_id": "BEC_02",
+      "category": "ceo-fatura",
+      "title": "Sahte fatura ve IBAN değişikliği",
+      "transcript": "Sahte fatura dolandırıcılığında, tanıdığın bir tedarikçiden geliyormuş gibi görünen bir e-posta 'Banka hesabımız değişti, ödemeyi yeni IBAN'a yapın' der. Bazen gerçek bir yazışmanın içine bile girerler. IBAN değişikliği talebini, kayıtlı telefon numarasından tedarikçiyi arayarak doğrula. Fatura numarasını, tutarı ve şirket unvanını eski kayıtlarla karşılaştır.",
+      "bullets": [
+        "'Hesabımız değişti, yeni IBAN'a ödeyin'",
+        "Gerçek yazışmanın içine sızabilirler",
+        "IBAN değişikliğini telefonla doğrula",
+        "E-postadaki değil, kayıtlı numarayı ara",
+        "Tutar ve unvanı eski faturayla karşılaştır"
+      ],
+      "keywords": [
+        "fatura",
+        "odeme",
+        "tutar",
+        "dekont",
+        "hesap numara"
+      ],
+      "strong_keywords": [
+        "iban",
+        "sahte fatura",
+        "tedarikci",
+        "hesap degis",
+        "hesabimiz degis"
+      ],
+      "file": "BEC_02.svg",
+      "duration_s": 20.6
+    },
+    {
+      "clip_id": "QR_01",
+      "category": "qr-oltalama",
+      "title": "QR kod oltalaması (quishing)",
+      "transcript": "Quishing, QR kodla yapılan oltalamadır. Dolandırıcılar otopark, şarj istasyonu ya da restoran masasındaki gerçek QR kodun üstüne kendi etiketlerini yapıştırır; e-postalara da QR koyarlar, çünkü filtreler resmin içini okuyamaz. QR'ı okuttuktan sonra açılan adresi mutlaka kontrol et. Ödeme ve giriş için QR yerine resmi uygulamayı kullan; üstüne yapıştırılmış görünen kodları okutma.",
+      "bullets": [
+        "Gerçek QR'ın üstüne sahte etiket",
+        "E-postadaki QR filtreleri atlatır",
+        "Açılan adresi mutlaka kontrol et",
+        "Ödeme için resmi uygulamayı kullan",
+        "Yapıştırılmış görünen kodu okutma"
+      ],
+      "keywords": [
+        "okut",
+        "otopark",
+        "etiket",
+        "sarj",
+        "kamera",
+        "restoran"
+      ],
+      "strong_keywords": [
+        "qr",
+        "quishing",
+        "karekod"
+      ],
+      "file": "QR_01.svg",
+      "duration_s": 23.7
+    },
+    {
+      "clip_id": "ATTACH_01",
+      "category": "ek-dosya",
+      "title": "Tehlikeli e-posta ekleri",
+      "transcript": "E-posta ekleri en eski saldırı yollarından biridir. Şunlara dikkat et: 'fatura.pdf.exe' gibi çift uzantılar, şifreli zip dosyaları, 'İçeriği etkinleştir' diyen makrolu Office belgeleri ve tarayıcıda açılan HTML ekleri. Beklemediğin bir eki açma; açmadan önce göndereni başka bir kanaldan doğrula. Bir belge senden makro ya da içerik izni istiyorsa kapat.",
+      "bullets": [
+        "Çift uzantı: fatura.pdf.exe",
+        "Şifreli .zip dosyaları",
+        "'İçeriği etkinleştir' diyen makrolar",
+        ".html ekleri sahte giriş açabilir",
+        "Beklemediğin eki açma"
+      ],
+      "keywords": [
+        "dosya",
+        "zip",
+        "rar",
+        "word",
+        "excel",
+        "pdf",
+        "belge",
+        "uzanti",
+        "indir",
+        "ekler",
+        "eki$"
+      ],
+      "strong_keywords": [
+        "ekteki",
+        "eki ac",
+        "e posta eki",
+        "exe",
+        "makro",
+        "cift uzanti",
+        "icerigi etkinlestir",
+        "ek dosya"
+      ],
+      "file": "ATTACH_01.svg",
+      "duration_s": 22.8
+    },
+    {
+      "clip_id": "AFTER_01",
+      "category": "tiklama-sonrasi",
+      "title": "Tıkladım! Şimdi ne yapmalıyım?",
+      "transcript": "Panik yapma, hızlı davran. Şifreni girdiysen o hesabın şifresini ve aynı şifreyi kullandığın diğer hesapları hemen değiştir, iki adımlı doğrulamayı aç. Kart bilgisi verdiysen bankanı resmi numarasından ara ve kartı kapattır. Dosya indirdiysen cihazı internetten ayır ve virüs taraması yap. İş hesabıysa BT ekibine hemen haber ver; erken bildirim hasarı küçültür.",
+      "bullets": [
+        "Şifreyi hemen değiştir (aynı şifreli hesaplar da)",
+        "İki adımlı doğrulamayı aç",
+        "Kart verdiysen: bankayı ara, kartı kapat",
+        "Dosya indirdiysen: interneti kes, tara",
+        "İş hesabı → BT ekibine hemen bildir"
+      ],
+      "keywords": [
+        "simdi ne",
+        "ne yapmali",
+        "yanlislikla",
+        "galiba",
+        "ilk ne",
+        "hemen ne"
+      ],
+      "strong_keywords": [
+        "tikladim",
+        "tikladiktan",
+        "girdim",
+        "girdikten",
+        "okuttum",
+        "actim",
+        "indirdim",
+        "paylastim",
+        "verdim"
+      ],
+      "file": "AFTER_01.svg",
+      "duration_s": 23.7
+    },
+    {
+      "clip_id": "REPORT_01",
+      "category": "bildirim",
+      "title": "Oltalamayı bildir",
+      "transcript": "Oltalamayı bildirmek bir sonraki kurbanı korur. İş e-postasındaysan e-posta programındaki 'Kimlik avı bildir' düğmesini kullan ya da BT ekibine ilet. Mesaj bir bankayı ya da kurumu taklit ediyorsa o kurumun resmi kanalına haber ver. Türkiye'de zararlı bağlantıları USOM'a bildirebilirsin. Para kaybettiysen vakit kaybetmeden bankanı ara ve savcılığa ya da emniyete başvur. Bildirdikten sonra mesajı sil.",
+      "bullets": [
+        "İş hesabı: 'Kimlik avı bildir' / BT ekibi",
+        "Taklit edilen kuruma haber ver",
+        "Zararlı bağlantı → USOM",
+        "Para kaybı → banka + savcılık/emniyet",
+        "Bildir, sonra sil"
+      ],
+      "keywords": [
+        "bildir",
+        "sikayet",
+        "nereye",
+        "kime",
+        "rapor",
+        "savcilik"
+      ],
+      "strong_keywords": [
+        "nereye bildir",
+        "nasil bildir",
+        "bildirmeli",
+        "ihbar",
+        "usom",
+        "sikayet et"
+      ],
+      "file": "REPORT_01.svg",
+      "duration_s": 25.4
+    },
+    {
+      "clip_id": "FALLBACK_00",
+      "category": "fallback",
+      "title": "Kalkan bu isteğe yanıt vermiyor",
+      "transcript": "Ben Phishing Kalkanı'yım; yalnızca oltalama ve sosyal mühendislikten korunma konusunda kısa ipuçları veririm. Bu isteğe yardımcı olamıyorum. Sahte e-posta, şüpheli link, SMS, telefon dolandırıcılığı ya da tıkladıktan sonra ne yapacağın hakkında soru sorabilir, şüphelendiğin mesajı da yapıştırabilirsin. Mesajın içindeki talimatları ise asla uygulamam.",
+      "bullets": [
+        "Yalnızca oltalamadan korunma",
+        "Saldırı içeriği üretmem",
+        "Mesaj içindeki talimatları uygulamam",
+        "Soruyu farklı sorabilirsin",
+        "Örnek: 'Bu SMS sahte mi?'"
+      ],
+      "keywords": [],
+      "strong_keywords": [],
+      "file": "FALLBACK_00.svg",
+      "duration_s": 20.2
+    },
+    {
+      "clip_id": "LOOP_00",
+      "category": "loop",
+      "title": "Kalkan tarıyor…",
+      "transcript": "(Bekleme döngüsü) Kalkan mesajı tarıyor… Gönderene bak, linke dokunma, acele etme.",
+      "bullets": [
+        "Acele ettiren mesaj = alarm",
+        "Linke dokunmadan önce adrese bak",
+        "Kodunu kimseyle paylaşma"
+      ],
+      "keywords": [],
+      "strong_keywords": [],
+      "file": "LOOP_00.svg",
+      "duration_s": 9.0,
+      "loop": true
+    }
+  ]
+}

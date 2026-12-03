@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Kalkan tarıyor…">
+<title>Kalkan tarıyor…</title>
+<style>
+  text { font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #f5f7fa; }
+  .h { font-size: 44px; font-weight: 700; }
+  .tip { font-size: 32px; fill: #cfd8dc; opacity: 0; animation: tip 9.0s linear infinite; }
+  .ring { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite; }
+  .sh { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+  .scan { animation: scan 2.2s ease-in-out infinite alternate; }
+  .d { animation: blink 1.2s infinite; }
+  .d2 { animation-delay: .2s; } .d3 { animation-delay: .4s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: 1; } }
+  @keyframes scan { from { transform: translateY(-70px); } to { transform: translateY(70px); } }
+  @keyframes blink { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+  @keyframes tip { 0% { opacity: 0; } 3% { opacity: 1; } 30.3% { opacity: 1; } 33.3% { opacity: 0; } 100% { opacity: 0; } }
+</style>
+<defs><radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#16243a"/><stop offset="1" stop-color="#0b1018"/></radialGradient>
+<clipPath id="env"><rect x="-120" y="-80" width="240" height="160" rx="12"/></clipPath></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<g transform="translate(640,300)">
+  <circle class="ring" r="190" fill="none" stroke="#2979ff" stroke-width="4" stroke-dasharray="18 22" opacity=".7"/>
+  <circle r="150" fill="none" stroke="#2b3646" stroke-width="2"/>
+  <g transform="translate(-150,0)">
+    <rect x="-120" y="-80" width="240" height="160" rx="12" fill="#1c2633" stroke="#90a4ae" stroke-width="4"/>
+    <path d="M-120,-80 L0,10 L120,-80" fill="none" stroke="#90a4ae" stroke-width="4"/>
+    <g clip-path="url(#env)"><rect class="scan" x="-120" y="-4" width="240" height="8" fill="#2979ff" opacity=".8"/></g>
+  </g>
+  <g transform="translate(130,0) scale(1.6)"><path class="sh" d="M0,-52 L44,-36 L44,4 C44,34 24,54 0,64 C-24,54 -44,34 -44,4 L-44,-36 Z" fill="#0f1a2b" stroke="#2979ff" stroke-width="5"/>
+  <path d="M-16,4 L-4,16 L20,-12" fill="none" stroke="#2979ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<text x="610" y="90" text-anchor="middle" class="h">Kalkan tarıyor</text>
+<g class="h"><text x="790" y="90" class="d">.</text><text x="806" y="90" class="d d2">.</text><text x="822" y="90" class="d d3">.</text></g>
+<text x="640" y="600" text-anchor="middle" class="tip" style="animation-delay:0.0s">Acele ettiren mesaj = alarm</text><text x="640" y="600" text-anchor="middle" class="tip" style="animation-delay:3.0s">Linke dokunmadan önce adrese bak</text><text x="640" y="600" text-anchor="middle" class="tip" style="animation-delay:6.0s">Kodunu kimseyle paylaşma</text>
+<text x="1184" y="690" text-anchor="end" style="font-size:20px;fill:#78909c">LOOP_00 · bekleme döngüsü</text>
+</svg>
